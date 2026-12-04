@@ -1,11 +1,11 @@
-# 璀璨圣诞树 · Merry Christmas
+# 圣诞树交互优化版 · Merry Christmas
 
 一个可在浏览器中体验的 3D 圣诞树互动页面，支持手势控制、照片轮播、音乐和飘雪。
 
 ## 在线体验
 
-- 电脑版（完整效果）：https://panaoran813-byte.github.io/christmas-tree/
-- 手机轻量版：https://panaoran813-byte.github.io/christmas-tree/?lite=1
+- 电脑版（完整效果）：https://panaoran813-byte.github.io/christmas-tree-interactive-optimized/
+- 手机轻量版：https://panaoran813-byte.github.io/christmas-tree-interactive-optimized/?lite=1
 
 手机上建议使用 Safari 或 Chrome。微信内置浏览器若无法调用摄像头，请选择“在 Safari 中打开”。
 
