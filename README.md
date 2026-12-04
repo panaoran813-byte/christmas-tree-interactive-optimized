@@ -5,7 +5,6 @@
 ## 在线体验
 
 - 电脑版（完整效果）：https://panaoran813-byte.github.io/christmas-tree-interactive-optimized/
-- 手机轻量版：https://panaoran813-byte.github.io/christmas-tree-interactive-optimized/?lite=1
 
 手机上建议使用 Safari 或 Chrome。微信内置浏览器若无法调用摄像头，请选择“在 Safari 中打开”。
 
@@ -45,4 +44,4 @@ GitHub Pages 从 `main` 分支的根目录发布。修改仓库内容后，GitHu
 
 ## 来源
 
-本仓库 Fork 自 [nobody-r/christmas-tree](https://github.com/nobody-r/christmas-tree)，在其基础上增加了手势照片轮播、交互提示、倒计时边界修正和移动端轻量链接。请查看上游仓库，了解原项目的说明与许可信息。
+本仓库 Fork 自 [nobody-r/christmas-tree](https://github.com/nobody-r/christmas-tree)，在其基础上增加了手势照片轮播、交互提示和倒计时边界修正。请查看上游仓库，了解原项目的说明与许可信息。
