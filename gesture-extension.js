@@ -1,1 +1,0 @@
-ojo-canvas-image-node:1:{"sourceNodeId":"image-node-eed94863-a95b-4c0c-bc30-9a5567e3983f","snapshot":{"resourceShortId":"image-4qlv","name":"","width":320,"height":139,"absPosX":120,"absPosY":-59,"zIndex":2}}
