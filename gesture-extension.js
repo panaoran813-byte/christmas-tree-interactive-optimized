@@ -252,38 +252,43 @@
 
     /* 确保 MediaPipe Hands 已加载 */
     function runHands() {
-      if (typeof Hands === 'undefined') {
-        setTimeout(runHands, 300);
-        return;
-      }
-      try {
-        const hands = new Hands({ locateFile: f => `./mediapipe/hands/${f}` });
-        hands.setOptions({
-          maxNumHands: 1,
-          modelComplexity: 0,         // lite model，减轻 CPU
-          minDetectionConfidence: 0.62,
-          minTrackingConfidence: 0.5,
-        });
-        hands.onResults(r => {
-          if (r.multiHandLandmarks && r.multiHandLandmarks.length > 0) {
-            onLandmarks(r.multiHandLandmarks[0]);
+      // 动态注入本地 hands.js，让 Hands 暴露到 window 全局
+      const s = document.createElement('script');
+      s.src = './mediapipe/hands/hands.js';
+      s.onload = function () {
+        try {
+          const hands = new Hands({ locateFile: f => `./mediapipe/hands/${f}` });
+          hands.setOptions({
+            maxNumHands: 1,
+            modelComplexity: 0,
+            minDetectionConfidence: 0.62,
+            minTrackingConfidence: 0.5,
+          });
+          hands.onResults(r => {
+            if (r.multiHandLandmarks && r.multiHandLandmarks.length > 0) {
+              onLandmarks(r.multiHandLandmarks[0]);
+            }
+          });
+          let busy = false;
+          function loop() {
+            if (!busy && video.readyState >= 2) {
+              busy = true;
+              hands.send({ image: video })
+                .then(() => { busy = false; })
+                .catch(() => { busy = false; });
+            }
+            setTimeout(loop, 100);
           }
-        });
-
-        let busy = false;
-        function loop() {
-          if (!busy && video.readyState >= 2) {
-            busy = true;
-            hands.send({ image: video })
-              .then(() => { busy = false; })
-              .catch(() => { busy = false; });
-          }
-          setTimeout(loop, 100); // ~10 fps，降低 CPU 占用
+          loop();
+          console.log('[gesture-ext] Secondary gesture recogniser started ✅');
+        } catch (e) {
+          console.warn('[gesture-ext] init failed:', e);
         }
-        loop();
-      } catch (e) {
-        console.warn('[gesture-ext] init failed:', e);
-      }
+      };
+      s.onerror = function () {
+        console.warn('[gesture-ext] Failed to load local hands.js');
+      };
+      document.head.appendChild(s);
     }
     runHands();
   }
